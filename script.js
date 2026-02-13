@@ -4,9 +4,8 @@ const catImage = document.getElementById("catImage");
 
 let scale = 1;
 
-// NO button runs away
-noBtn.addEventListener("mouseover", () => {
-
+// Function to move NO button
+function moveNoButton() {
     const maxX = window.innerWidth - noBtn.offsetWidth - 20;
     const maxY = window.innerHeight - noBtn.offsetHeight - 20;
 
@@ -20,18 +19,26 @@ noBtn.addEventListener("mouseover", () => {
     // Make YES bigger
     scale += 0.1;
     yesBtn.style.transform = `scale(${scale})`;
-});
+}
 
+// Desktop hover
+noBtn.addEventListener("mouseover", moveNoButton);
+
+// Mobile touch
+noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNoButton();
+});
 
 // YES button clicked
 yesBtn.addEventListener("click", () => {
 
-    // Fade out first
+    // Fade out current image
     catImage.classList.add("fade-out");
 
     setTimeout(() => {
 
-        // Change image
+        // Change to kissing GIF
         catImage.src = "cutecat02.gif";
 
         // Fade back in
@@ -41,11 +48,11 @@ yesBtn.addEventListener("click", () => {
 
     // Change text
     document.querySelector("h1").innerText = "Yayyyy ❤️😍";
-    document.querySelector("p").innerText = "enik ariyarnn ishattann shooii";
+    document.querySelector("p").innerText = "Enik ariyarnn ishttam aann 😌💘";
 
     // Hide NO button
     noBtn.style.display = "none";
 
-    // Slight YES animation
+    // Final YES size
     yesBtn.style.transform = "scale(1.2)";
 });
